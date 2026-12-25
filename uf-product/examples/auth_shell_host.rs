@@ -41,10 +41,12 @@ inventory::submit! {
         description: "First sample app registered by the auth shell host.",
         icon: "Cube",
         route_path: "/sample-alpha",
+        kind: uf_product::routes::AppKind::WebApp,
         repository: None,
         crate_name: None,
         brand_seed: None,
         permission_manifest: None,
+        route_permission: None,
     }
 }
 
@@ -55,10 +57,12 @@ inventory::submit! {
         description: "Second sample app registered by the auth shell host.",
         icon: "Apps",
         route_path: "/sample-beta",
+        kind: uf_product::routes::AppKind::WebApp,
         repository: None,
         crate_name: None,
         brand_seed: None,
         permission_manifest: None,
+        route_permission: None,
     }
 }
 

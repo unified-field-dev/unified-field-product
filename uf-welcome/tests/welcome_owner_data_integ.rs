@@ -23,10 +23,12 @@ uf_product::inventory::submit! {
         description: "Fixture app for pinned integ",
         icon: "Cube",
         route_path: "/apps",
+        kind: uf_product::routes::AppKind::WebApp,
         repository: None,
         crate_name: None,
         brand_seed: None,
         permission_manifest: None,
+        route_permission: None,
     }
 }
 
@@ -37,10 +39,12 @@ uf_product::inventory::submit! {
         description: "Fixture app for pinned integ",
         icon: "Note",
         route_path: "/notes",
+        kind: uf_product::routes::AppKind::WebApp,
         repository: None,
         crate_name: None,
         brand_seed: Some("#225588"),
         permission_manifest: None,
+        route_permission: None,
     }
 }
 

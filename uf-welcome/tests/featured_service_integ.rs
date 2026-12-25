@@ -23,10 +23,12 @@ uf_product::inventory::submit! {
         description: "Fixture app for featured integ",
         icon: "Cube",
         route_path: "/apps",
+        kind: uf_product::routes::AppKind::WebApp,
         repository: None,
         crate_name: None,
         brand_seed: None,
         permission_manifest: None,
+        route_permission: None,
     }
 }
 

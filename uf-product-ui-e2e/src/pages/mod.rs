@@ -18,7 +18,7 @@ pub use adaptive_sheet::AdaptiveSheetPage;
 pub use auth::AuthSignInPage;
 pub use build_version_fixture::BuildVersionFixturePage;
 pub use coming_soon::ComingSoonDemoPage;
-pub use gates::{GateEmailPage, GatePermissionAllowPage, GatePermissionPage};
+pub use gates::{GateEmailPage, GatePermissionAllowPage, GatePermissionPage, GateSessionExpiryPage};
 pub use help_fixture::HelpFixtureDeferredPage;
 pub use home::HomePage;
 pub use not_found::NotFoundDemoPage;

@@ -499,6 +499,37 @@ test.describe("pw-auth-gates", () => {
     await expect(page.getByTestId("harness-auth-dialog-signin")).toBeAttached();
   });
 
+  test("pw-session-expiry-reopens-signin-happy", async ({ page }) => {
+    await seedAuth(page, "authenticated_verified");
+    await page.goto("/gate/session-expiry?tab=a");
+    await waitForHydrated(page);
+    await expect(page.getByTestId("gate-session-expiry-content")).toBeVisible({
+      timeout: 60_000,
+    });
+    await expect(page.getByTestId("auth-dialog-root")).toHaveCount(0);
+    await page.getByTestId("gate-session-expire").click();
+    await expect(page.getByTestId("auth-dialog-root")).toBeVisible({
+      timeout: 30_000,
+    });
+    await expect(page.getByTestId("harness-auth-dialog-signin")).toBeAttached();
+    await expect(page).toHaveURL(/\/gate\/session-expiry\?tab=a$/);
+  });
+
+  test("pw-session-expiry-signout-no-dialog-sad", async ({ page }) => {
+    await seedAuth(page, "authenticated_verified");
+    await page.goto("/gate/session-expiry?tab=a");
+    await waitForHydrated(page);
+    await expect(page.getByTestId("gate-session-expiry-content")).toBeVisible({
+      timeout: 60_000,
+    });
+    await page.getByTestId("gate-session-sign-out").click();
+    await expect(page.getByText("Sign in required")).toBeVisible({
+      timeout: 30_000,
+    });
+    await expect(page.getByTestId("auth-dialog-root")).toHaveCount(0);
+    await expect(page).toHaveURL(/\/gate\/session-expiry\?tab=a$/);
+  });
+
   test("pw-welcome-authenticated-happy", async ({ page }) => {
     // Fresh member: no recent pages, nothing featured, nothing pinned.
     await seedAuth(page, "authenticated_verified", {
@@ -559,11 +590,18 @@ test.describe("pw-auth-gates", () => {
     await seedAuth(page, "authenticated_verified", {
       usage_viewer: viewer,
     });
+    // PageViewTracker saves the page from a server fn call a moment after the
+    // page renders; Welcome reads the saved pages once, so wait for that call.
+    const pageViewSaved = page.waitForResponse(
+      (res) => res.url().includes("record_page_view") && res.request().method() === "POST",
+      { timeout: 60_000 },
+    );
     await page.goto("/apps", { waitUntil: "domcontentloaded" });
     await waitForHydrated(page);
     await expect(page.getByTestId("apps-index-page")).toBeVisible({
       timeout: 60_000,
     });
+    expect((await pageViewSaved).ok()).toBe(true);
     // PageViewTracker saves /apps as the last page in Apps; Welcome lists it.
     await page.goto("/welcome", { waitUntil: "domcontentloaded" });
     await waitForHydrated(page);

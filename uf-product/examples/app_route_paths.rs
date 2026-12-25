@@ -24,10 +24,12 @@ inventory::submit! {
         description: "A minimal app registration for route discovery.",
         icon: "Route",
         route_path: "/example",
+        kind: uf_product::routes::AppKind::WebApp,
         repository: None,
         crate_name: None,
         brand_seed: None,
         permission_manifest: None,
+        route_permission: None,
     }
 }
 

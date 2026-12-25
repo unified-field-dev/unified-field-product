@@ -258,6 +258,7 @@ strip = "symbols"
 
 # Some kits still declare Valence/Photon via crates.io. Redirect onto the same
 # uf-dev git tips as [workspace.dependencies] so those types unify.
+
 [patch.crates-io]
 uf-valence = { git = "https://github.com/unified-field-dev/valence", branch = "main" }
 uf-valence-codegen = { git = "https://github.com/unified-field-dev/valence", branch = "main" }
